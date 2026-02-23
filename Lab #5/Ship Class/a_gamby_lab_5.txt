@@ -1,0 +1,95 @@
+#ifndef SHIPCLASS_H_INCLUDED
+#define SHIPCLASS_H_INCLUDED
+
+#include <string>
+#include <iostream>
+
+using namespace std;
+
+// Abstract base class representing a Ship.
+class Ship {
+protected:
+    string name;  // Name of the ship.
+    string yearBuilt;  // Year the ship was built.
+
+public:
+    // Constructor to initialize a Ship object with a name and year built.
+    Ship(const string& n, const string& year) : name(n), yearBuilt(year) {}
+    virtual ~Ship() {}  // Virtual destructor for proper cleanup.
+
+    // Virtual function to print ship details (to be overridden by derived classes).
+    virtual void print() const {
+        cout << "Ship Name: " << name << endl;
+        cout << "Year Built: " << yearBuilt << endl;
+    }
+};
+
+// Derived class representing a CruiseShip, inheritance from Ship object.
+class CruiseShip : public Ship {
+private:
+    int maxPassengers;  // Maximum number of passengers.
+
+public:
+    // Constructor to initialize a CruiseShip object with a name, year built, and max passengers.
+    CruiseShip(const string& n, const string& year, int max)
+        : Ship(n, year), maxPassengers(max) {}
+
+    // Override the print function to include maximum passenger capacity.
+    void print() const override {
+        cout << "Ship Name: " << name << endl;
+        cout << "Maximum Passengers: " << maxPassengers << endl;
+    }
+};
+
+// Derived class representing a CargoShip, inheriting from Ship object.
+class CargoShip : public Ship {
+private:
+    int cargoCapacity;  // Cargo capacity, in tons
+
+public:
+    // Constructor to initialize a CargoShip object with a name, year built, and cargo capacity.
+    CargoShip(const string& n, const string& year, int capacity)
+        : Ship(n, year), cargoCapacity(capacity) {}
+
+    // Override the print function to include cargo capacity.
+    void print() const override {
+        cout << "Ship Name: " << name << endl;
+        cout << "Cargo Capacity: " << cargoCapacity << " tons" << endl;
+    }
+};
+
+#endif // SHIPCLASS_H_INCLUDED
+
+#include "shipclass.h"
+
+int main()
+{
+    // Array of Ship pointers to store different types of ships.
+    Ship *ships[3] = {
+        new Ship("Lolipop", "1960"),  // Create a basic Ship object
+        new CruiseShip("Disney Magic", "1998", 2400),  // Create a CruiseShip object
+        new CargoShip("Black Pearl", "1800", 50000)  // Create a CargoShip object
+    };
+
+    // Iterate through the array and call each ship's print function to display details.
+    for (int index = 0; index < 3; index++)
+    {
+        ships[index]->print();
+        cout << "----------------------------\n";
+    }
+
+    // Clean up dynamically allocated memory, I think.
+    for (int index = 0; index < 3; index++)
+    {
+        delete ships[index];
+    }
+
+    return 0;
+}
+
+/* 
+I feel like I write excessive comments, 
+I write detailed comments to help me retrace my steps
+in the program to better understand my thought process
+at the time of writing the code. 
+*/

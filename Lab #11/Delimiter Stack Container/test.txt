@@ -1,0 +1,4 @@
+[ {test} ]
+((10 + (2 + 3)) * 2) / 5 = 6
+{ { { } }
+int main () { some code would be here { nesting () array[ close

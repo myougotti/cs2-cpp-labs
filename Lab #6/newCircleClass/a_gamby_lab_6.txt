@@ -1,0 +1,93 @@
+#include <iostream>     
+#include <iomanip>
+#include "circle.h"
+
+using namespace std;
+int main()
+{
+    double radius = 0;  // Variable to hold the radius of the circle, initialized to 0
+    char tryAgain = 'y'; // Variable to control the loop for repeated calculations
+    Circle userCircle;   // Create an instance of the Circle class
+
+    // Loop to allow the user to perform multiple calculations until they choose to stop
+    while(tryAgain == 'y' || tryAgain == 'Y')
+    {
+        cout << "Enter the circle's radius: "; // Prompt the user to enter the radius
+        cin >> radius; // Read the radius input from the user
+
+        try
+        {
+            userCircle.setRadius(radius); // Set the radius of the circle.
+            cout << setprecision(2) << fixed; // Set the output format to fixed-point notation with 2 decimal places
+            // Output the radius, area, diameter, and circumference of the circle
+            cout << "Radius: " << userCircle.getRadius() << endl;
+            cout << "Area : " << userCircle.getArea() << endl;
+            cout << "Diameter: " << userCircle.getDiameter() << endl;
+            cout << "Circumference: " << userCircle.getCircumference() << endl << endl;
+        }
+        catch (Circle::NegativeRadius e) // Catch the exception if a negative radius is provided
+        {
+            cout << "Error: " << e.getValue() << " is not a valid radius." << endl << endl; // Inform the user of the error
+        }
+
+        cout << "Enter Y to run again: ";
+        cin >> tryAgain;
+    }
+    return 0;
+}
+
+#ifndef CIRCLE_H_INCLUDED
+#define CIRCLE_H_INCLUDED
+
+#include <cmath>
+using namespace std;
+
+class Circle
+{
+private:
+    double radius;
+    double pi = 3.14159;
+
+public:
+    // Exception class for handling negative radius values
+    class NegativeRadius
+    {
+    private:
+        double value; // The negative radius value that caused the exception
+    public:
+        // Constructor to initialize the exception with the invalid radius
+        NegativeRadius(double r) : value(r) {}
+        
+        double getValue() const { return value; }
+    };
+
+    // Constructor for Circle class
+    Circle(double r = 0.0)
+    {
+        // Check if the provided radius is negative
+        if (r < 0)
+            throw NegativeRadius(r);
+        radius = r;
+    }
+
+    void setRadius(double r)
+    {
+        // Check if the new radius is negative
+        if (r < 0)
+            throw NegativeRadius(r);
+        radius = r;
+    }
+
+    double getRadius() const { return radius; }
+
+    // Method to calculate and return the area of the circle
+    double getArea() const { return pi * pow(radius, 2); }
+
+    // Method to calculate and return the diameter of the circle
+    double getDiameter() const { return radius * 2; }
+
+    // Method to calculate and return the circumference of the circle
+    double getCircumference() const { return 2 * pi * radius; }
+};
+
+#endif

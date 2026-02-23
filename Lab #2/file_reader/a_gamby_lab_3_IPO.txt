@@ -1,0 +1,80 @@
+IPO Design Document: File Reader Program
+
+Section #1 - Program IPO (Input, Processing, Output)
+
+Program Task:
+The program is designed to read and display the contents of a text file, line by line, with line numbers. It pauses after every 24 lines to allow the user to control the pace of reading.
+
+Program Input:
+- User input: Filename (string) entered via keyboard
+- File input: Content of the specified text file, read line by line
+
+Program Output:
+- Console output:
+  - Prompt for file name
+  - Numbered lines of the file content
+  - Prompt to continue after every 24 lines
+  - Error message if file cannot be opened
+
+Section #2 - Design Considerations
+
+- The program uses C++ iostream for console I/O and fstream for file I/O.
+- A string variable is used to store the filename and each line of the file.
+- An integer counter keeps track of line numbers.
+- The program uses a constant (LINES_PER_PAGE) to determine when to pause for user input.
+- Error handling is implemented for file opening failures.
+- The design allows for easy modification of the number of lines displayed before pausing.
+
+Section #3 - Order of operations/flow of control
+
+1. Start program
+2. Prompt user for filename
+3. Attempt to open the file
+4. If file opens successfully:
+   a. Initialize line counter to 0
+   b. While not end of file:
+      i. Read a line from the file
+      ii. Increment line counter
+      iii. Display line number and line content
+      iv. If line counter is divisible by LINES_PER_PAGE:
+          - Prompt user to press Enter to continue
+          - Wait for user input
+   c. Close the file
+5. If file fails to open:
+   a. Display error message
+6. End program
+
+Section #4 – Program Requirements
+
+- The program requires the iostream, fstream, string, and limits libraries.
+- Input data (filename) is stored in a string variable.
+- File content is read and stored line by line in a string variable.
+- A line counter (int) is used to keep track of the current line number.
+- The LINES_PER_PAGE constant (int) determines the frequency of pauses.
+- The program uses getline() for reading file lines and cin.get() for user input pauses.
+- Error handling is implemented using file.is_open() to check for successful file opening.
+- The program clears the input buffer after reading the filename to prevent issues with subsequent input operations.
+
+Section #5 – Functions
+
+The program is implemented as a single main() function, so there are no separate functions to describe. However, we can break down the main() function as follows:
+
+### Function IPO (Input, Processing, Output):
+- Function name: main
+- Declared as: int
+- Task: Read and display file contents with line numbers, pausing every 24 lines
+- External requirements: None (standard library functions only)
+- Internal requirements:
+  - filename (string)
+  - file (ifstream)
+  - line (string)
+  - lineNumber (int)
+  - LINES_PER_PAGE (const int)
+- Internal operation:
+  1. Get filename from user
+  2. Open file
+  3. Read file line by line
+  4. Display each line with line number
+  5. Pause after every 24 lines
+  6. Close file
+- Return Value: 0 for successful execution, 1 for file opening error.

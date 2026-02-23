@@ -1,0 +1,18 @@
+Engineer Name: Asmyou Gamby
+Project/program description: A program that manages sales data for different divisions of a company.
+
+Test Case #1: Checking Division #1 
+Expected Test Results: Print each quarter's sales and total sales. 
+Actual Test Results: Correctly prints every quarter's sales and total sales.
+
+Test Case #2: Zero as an input.
+Expected Test Results: Print the total corporate sales and end the program.
+Actual Test Results: Prints the total corporate sales and ends the program.
+
+Test Case #3: Input an invalid division number.
+Expected Test Results: Should print "Invalid division number. Please try again."
+Actual Test Results: Prints the error message.
+
+Test Case #4: Running in a loop until program is ended.
+Expected Test Results: The program should only end when zero is input.
+Actual Test Results: Program ends expectedly with zero.

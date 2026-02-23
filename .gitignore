@@ -1,0 +1,33 @@
+# Compiled output
+*.o
+*.exe
+*.out
+*.a
+
+# Build directories
+bin/
+obj/
+build/
+Debug/
+Release/
+
+# CodeBlocks project files
+*.cbp
+*.cbp.save
+*.layout
+*.layout.save
+*.depend
+
+# Temp/save files
+*.save
+*.cpp.save
+*.h.save
+
+# IDE
+.vscode/
+.idea/
+.claude/
+
+# OS
+Thumbs.db
+.DS_Store
